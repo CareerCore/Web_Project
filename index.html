@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaleWeaver - Interactive Story</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">TaleWeaver</div>
+        <div class="fog-container"></div>
+        <ul class="nav-links">
+            <li><a href="#module1">Expedition</a></li>
+            <li><a href="#module2">Echoes</a></li>
+            <li><a href="#module3">Whispers</a></li>
+            <li><a href="#extras">Contact Us</a></li> 
+            <li><button id="theme-toggle" class="choice-btn" style="border:none;background:none;color:var(--color-accent);font-size:1rem;cursor:pointer;">🌙 Dark Mode</button></li>
+            <li><div id="collectibles-counter" style="display:flex;align-items:center;gap:8px;color:var(--color-accent);font-size:0.95rem;cursor:help;user-select:none;" title="Collect hidden Echo Fragments"><span id="fragment-count" style="font-weight:bold;">0</span><span>/3 Fragments</span></div></li>
+    </nav>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <audio id="audio-jungle" loop src="audio/jungle.mp3"></audio> 
+    <audio id="audio-clock" loop src="audio/clock.mp3"></audio> 
+    <audio id="audio-horror" loop src="audio/horror.mp3"></audio> 
+    
+    <button id="sound-toggle" class="choice-btn" style="position: fixed; bottom: 20px; left: 20px; z-index: 10000; padding: 10px 15px; border-color: var(--color-accent); color: var(--color-accent); font-size: 0.9rem;">
+        🔇 Turn Sound ON
+    </button>
+    <button id="resume-story" class="choice-btn" type="button" aria-label="Resume saved chapter">
+        ↩ Resume Story
+    </button>
+    <div id="preloader">
+        <div class="loader-content">
+            <h1 class="loader-logo">THE ECHOES OF ETERNITY</h1>
+            <p class="loader-text">🎧 Please use headphones for the best experience...</p>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+    
+    <header class="main-menu">
+        <div class="menu-container">
+            <!-- Left Side: 3D TaleWeaver Title -->
+            <div class="menu-left">
+                <div class="title-3d-container">
+                    <h1 class="title-3d">TaleWeaver</h1>
+                </div>
+                <p class="menu-tagline">An Interactive Storytelling Experience</p>
+            </div>
+            <!-- Right Side: Menu Items -->
+            <div class="menu-right">
+                <nav class="menu-items">
+                    <a href="#story-cover" class="menu-item menu-play">
+                        <span class="menu-icon">▶</span>
+                        <span class="menu-text">Play Story</span>
+                    </a>
+                    <a href="#module1" class="menu-item menu-explore">
+                        <span class="menu-icon">🗺</span>
+                        <span class="menu-text">Explore</span>
+                    </a>
+                    <a href="#extras" class="menu-item menu-contact">
+                        <span class="menu-icon">✉</span>
+                        <span class="menu-text">Contact</span>
+                    </a>
+                    <button id="menu-theme-toggle" class="menu-item menu-theme">
+                        <span class="menu-icon">🌙</span>
+                        <span class="menu-text">Dark Mode</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+        
+        <div class="menu-scroll-hint">
+            <span>Scroll to begin your journey</span>
+            <span class="arrow-down">↓</span>
+        </div>
+    </header>
+    <section id="story-cover" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 100vh; background: #0a0703;">
+        <h4 style="color: var(--color-accent); letter-spacing: 2px; margin-bottom: 10px;">✦ FEATURED STORY ✦</h4>
+        <h1 style="font-size: 4rem; color: white; text-shadow: 0 0 20px rgba(255,255,255,0.3);">The Echoes of Eternity</h1>
+        <p style="color: var(--color-text-muted); font-style: italic; margin-top: 20px;">Scroll down to begin your journey...</p>
+        <button id="secret-echo" class="secret-echo" type="button" aria-label="Hidden secret echo" title="Secret">
+            ✦ Secret
+        </button>
+    </section>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+    
+    <div class="fireflies-container">
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+        <div class="firefly"></div>
+    </div>
+
+    <div class="fog-container"></div>
+
+    <section id="module1" class="module jungle-parallax">
+        <div class="ambient-particles particles-jungle" aria-hidden="true"></div>
+        
+        <div class="story-row">
+            <div class="story-box" data-aos="fade-right">
+                <h2><span class="scramble-text" data-value="Chapter 1: The Whispering Woods">Chapter 1: The Whispering Woods</span></h2>
+                <p>For years, people told you this place was just a myth. The Whispering Woods were said to swallow travelers whole. Yet, here you stand at its very edge.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-left" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m1-pic1.jpg" alt="Dark Forest Entrance">
+            </div>
+            <button class="hidden-fragment" data-fragment-id="fragment-1" aria-label="Hidden echo fragment" title="Found a hidden echo fragment!">
+                ◆
+            </button>
+        </div>
+
+        <div class="story-row reverse">
+            <div class="story-box" data-aos="fade-left">
+                <p>As you step inside, the giant trees seem to close behind you. The sunlight turns into a strange, glowing green twilight. Your compass starts spinning wildly.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-right" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m1-pic2.jpg" alt="Glowing Green Twilight">
+            </div>
+        </div>
+
+        <div class="story-row">
+            <div class="story-box" data-aos="fade-right">
+                <p>You follow the faint sound of a heartbeat. But it’s not yours. It is coming from deep within the earth, pulling you deeper into the jungle.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-left" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m1-pic3.jpg" alt="Deep Jungle Path">
+            </div>
+        </div>
+
+        <div class="story-row reverse">
+            <div class="story-box" data-aos="fade-left">
+                <p>Suddenly, the thick vines part to reveal a colossal stone gate covered in glowing moss. You have found it. The entrance to the Forgotten City.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-right" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m1-pic4.jpg" alt="Ancient Stone Gate">
+            </div>
+        </div>
+
+        <details class="premium-accordion" data-aos="fade-up">
+            <summary>📖 Read Full Chapter (Expand)</summary>
+            <div class="accordion-content">
+                <p>For years, people told you this place was just a myth, a ghost story to keep children from wandering too far. <span class="glow-magic">The Whispering Woods</span> were said to swallow travelers whole, leaving no trace behind. Yet, here you stand at its very edge, the damp smell of ancient earth filling your lungs. As you step inside, the giant, twisted trees seem to physically close the path behind you. The bright sunlight instantly turns into a strange, glowing green twilight.</p>
+                <p>You pull out your compass, hoping for direction, but the needle is spinning wildly, mocking your attempt to find North. Then, you hear it. A deep, rhythmic thud. It sounds like a heartbeat, but it’s not yours. The sound is vibrating from deep within the earth, pulling you deeper into the dense jungle. You push through heavy, wet vines until they suddenly part to reveal a massive structure. A colossal stone gate stands before you, covered in glowing bioluminescent moss. You touch the cold stone and realize you have found it at last. The entrance to the <span class="glow-magic">Forgotten City.</span></p>
+            </div>
+        </details>
+
+    </section>
+    
+    <section id="module2" class="module sepia-theme">
+        <div class="ambient-particles particles-sepia" aria-hidden="true"></div>
+        
+        <div class="dust-particles"></div>
+
+        <div class="story-row">
+            <div class="story-box sepia-box" data-aos="fade-right">
+                <h2><span class="scramble-text" data-value="Chapter 2: The Time Chamber">Chapter 2: The Time Chamber</span></h2>
+                <p>You push open the heavy stone doors. The air inside is thick with ancient dust, sparkling in a strange golden light. The silence here is heavy.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-left" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m2-pic1.jpg" alt="Dusty Ancient Chamber">
+            </div>
+            <button class="hidden-fragment" data-fragment-id="fragment-2" aria-label="Hidden echo fragment" title="Found a hidden echo fragment!">
+                ◆
+            </button>
+        </div>
+
+        <div class="story-row reverse">
+            <div class="story-box sepia-box" data-aos="fade-left">
+                <p>In the center of the room stands a massive hourglass. You look closer and gasp. The sand inside isn't falling; it is floating upwards. Time is broken here.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-right" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m2-pic2.jpg" alt="Floating Sand Hourglass">
+            </div>
+        </div>
+
+        <div class="story-row">
+            <div class="story-box sepia-box" data-aos="fade-right">
+                <p>You approach the main altar. Carved into the stone is a chilling message: 'To see the truth, you must first welcome the dark.' You hesitate.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-left" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m2-pic3.jpg" alt="Ancient Carved Altar">
+            </div>
+        </div>
+
+        <div class="story-row reverse">
+            <div class="story-box sepia-box" data-aos="fade-left">
+                <p>As your fingers brush against the ancient carvings, the golden light instantly vanishes. The heavy doors behind you slam shut. You are trapped.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-right" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m2-pic4.jpg" alt="Heavy Doors Closing">
+            </div>
+        </div>
+
+        <details class="premium-accordion" data-aos="fade-up">
+            <summary>📖 Read Full Chapter (Expand)</summary>
+            <div class="accordion-content">
+                <p>You press your weight against the heavy stone doors. With a deafening groan that shakes the floor, they push open. The air inside is completely still, thick with ancient dust that sparkles in a strange, unnatural golden light. The silence here is heavy, almost suffocating. You step into a vast circular room.</p>
+                <p>In the dead center stands a <span class="glow-mystery">massive, intricate hourglass</span> made of dark metal and crystal. You step closer, your eyes widening in disbelief. The glowing blue sand inside isn't falling downwards; it is defying gravity, slowly floating upwards into the top glass. <span class="glow-danger">Time is broken here.</span> Beyond the hourglass lies a stone altar. You approach it and wipe away the centuries of dust to reveal a chilling message carved deep into the rock: <i>'To see the truth, you must first welcome the dark.'</i> You hesitate, your heart pounding. As your fingers brush against the final carved letter, the golden light in the room instantly vanishes. The heavy doors behind you slam shut with a terrifying boom. You are trapped.</p>
+            </div>
+        </details>
+
+        <div id="chapter3-puzzle-gate" class="chapter-gate" data-aos="fade-up">
+            <h3>Time Lock Puzzle</h3>
+            <p>Chapter 3 is sealed. Riddle: <em>"To see the truth, you must first welcome the _____."</em></p>
+            <div class="chapter-gate-controls">
+                <input id="chapter3-answer" type="text" placeholder="Type your answer" aria-label="Chapter 3 puzzle answer">
+                <button id="chapter3-unlock" class="choice-btn" type="button">Unlock Chapter 3</button>
+            </div>
+            <p id="chapter3-feedback" class="chapter-gate-feedback" aria-live="polite"></p>
+        </div>
+
+    </section>
+
+    <section id="module3" class="module horror-theme">
+        <div id="module3-lock-overlay" class="module-lock-overlay" aria-live="polite">
+            Chapter 3 is locked. Solve the Time Lock Puzzle in Chapter 2.
+        </div>
+        <div class="ambient-particles particles-horror" aria-hidden="true"></div>
+        
+        <div class="lightning-flash"></div>
+        <div class="flashlight-overlay"></div>
+
+        <div class="story-row">
+            <div class="story-box horror-box" data-aos="zoom-in" data-aos-duration="1000">
+                <h2><span class="scramble-text" data-value="Chapter 3: Whispers in the Dark">Chapter 3: Whispers in the Dark</span></h2>
+                <p>The lights abruptly cut out. It is pitch black. The silence is deafening, broken only by the sound of faint, heavy breathing right behind you.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-left" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m3-pic1.jpg" alt="Pitch Black Silence">
+            </div>
+            <button class="hidden-fragment" data-fragment-id="fragment-3" aria-label="Hidden echo fragment" title="Found a hidden echo fragment!">
+                ◆
+            </button>
+        </div>
+
+        <div class="story-row reverse">
+            <div class="story-box horror-box right-align" data-aos="fade-up" data-aos-duration="1200">
+                <p>The temperature drops suddenly. A freezing breeze brushes past your neck. You hear a whisper in the dark, calling your name. It sounds familiar, yet completely distorted.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-right" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m3-pic2.jpg" alt="The Freezing Whisper">
+            </div>
+        </div>
+
+        <div class="story-row">
+            <div class="story-box horror-box" data-aos="fade-right" data-aos-duration="1200">
+                <p>You swing your focus around wildly. The beam of your flashlight cuts through the darkness but reveals nothing. Yet, the feeling of being watched is overwhelming. They are close.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-left" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m3-pic3.jpg" alt="The Flashlight Beam">
+            </div>
+        </div>
+
+        <div class="story-row reverse">
+            <div class="story-box horror-box right-align" data-aos="fade-left" data-aos-duration="1500">
+                <p>Suddenly, a massive strike of lightning illuminates the room for a split second. In that brief, blinding flash, you see it. Standing right in front of you. Smiling.</p>
+            </div>
+            <div class="scene-visual" data-aos="fade-right" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+                <img src="images/m3-pic4.jpg" alt="The Lightning Flash">
+            </div>
+        </div>
+        
+        <details class="premium-accordion" data-aos="fade-up">
+            <summary>📖 Read Full Chapter (Expand)</summary>
+            <div class="accordion-content">
+                <p>It is <span class="glow-danger">pitch black.</span> A heavy, absolute darkness that your eyes cannot adjust to. You hold your hand right in front of your face, but you can't even see an outline. You are completely blind. Panic starts to rise in your chest, but before you can call out, you hear it. A soft, ragged breathing sound, coming from just inches behind your right shoulder.</p>
+                <p>You try to run, to scramble blindly into the dark, but your legs refuse to obey. It feels as if the shadows themselves have wrapped around your ankles. The temperature in the room drops below freezing. A <span class="glow-magic">cold whisper</span> brushes directly against your ear, making your blood run cold. <i>"You brought the light... now become the shadow,"</i> the voice hisses. The darkness seems to detach from the walls, moving towards you, swallowing you whole, leaving behind nothing but the echoes of eternity.</p>
+            </div>
+            <p>... leaving behind nothing but the echoes of eternity.</p> 
+            <div class="final-choice" style="text-align: center; margin-top: 30px;">
+                <h3 style="color: var(--color-danger); letter-spacing: 2px;">WHAT WILL YOU DO?</h3>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 15px;">
+                    <button class="choice-btn run-away">🏃‍♂️ Run Away</button>
+                    <button class="choice-btn accept-dark">🌑 Accept the Darkness</button>
+                    <button class="choice-btn face-echo">🗝️ Face the Echo</button>
+                </div>
+            </div>
+        </details>
+
+    </section>
+
+    <section id="extras" class="module extras-section">
+        <h2 style="text-align: center; margin-bottom: 50px;"><span class="scramble-text" data-value="Beyond the Unknown">Beyond the Unknown</span></h2>
+        
+        <div class="extras-grid">
+            <div class="extra-box coming-soon">
+                <h3>⏳ Upcoming Stories</h3>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li style="margin-bottom: 15px;"><strong>Story II:</strong> The Mirror Dimension <br><span style="color: var(--color-accent); font-size: 0.85rem;">(Coming Soon)</span></li>
+                    <li style="margin-bottom: 15px;"><strong>Story III:</strong> Whispers of the Abyss <br><span style="color: var(--color-mystery); font-size: 0.85rem;">(In Development)</span></li>
+                    <li><strong>Story IV:</strong> The Clockwork King <br><span style="color: var(--color-text-muted); font-size: 0.85rem;">(To Be Announced)</span></li>
+                </ul>
+            </div>
+
+            <div class="extra-box contact-box">
+                <form action="#" method="POST">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Share your theories..." rows="4" required></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="badge-shelf">
+            <h3>Explorer Badges</h3>
+            <div id="badge-list" class="badge-list"></div>
+
+            <div class="badge-guide">
+                <h4>How to Unlock</h4>
+                <ul>
+                    <li><strong>Lost Wanderer:</strong> Choose Run Away in final choice.</li>
+                    <li><strong>Abyss Walker:</strong> Choose Accept the Darkness.</li>
+                    <li><strong>Echo Breaker:</strong> Choose Face the Echo.</li>
+                    <li><strong>Secret Listener:</strong> Click the hidden Secret button on story cover.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="collectibles-reward" class="collectibles-reward" style="display:none;">
+            <h3>All Echoes Collected</h3>
+            <p id="reward-message" style="margin-bottom: 12px;"></p>
+            <button id="reward-close" class="choice-btn" type="button">Close</button>
+        </div>
+    </section>
+
+    <div id="chapter-portal" aria-hidden="true">
+        <div id="chapter-portal-title"></div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
